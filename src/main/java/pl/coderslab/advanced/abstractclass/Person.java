@@ -1,14 +1,12 @@
-package pl.coderslab.advanced;
+package pl.coderslab.advanced.abstractclass;
 
-public class Person  {
-
+public class Person implements Comparable<Person> {
+	String firstName;
+	String lastName;
 	public Person(String firstName, String lastName) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
-
-	String firstName;
-	String lastName;
 
 	public String getFirstName() {
 		return firstName;
@@ -27,8 +25,13 @@ public class Person  {
 	}
 
 	@Override
+	public int compareTo(Person other) {
+		return this.lastName.substring(0,1).compareTo(other.lastName.substring(0,1));
+	}
+
+	@Override
 	public String toString() {
-		return "lastName= " + lastName + " firstName, = " + firstName ;
+		return "lastName = " + lastName + " firstName = " + firstName ;
 	}
 	
 
